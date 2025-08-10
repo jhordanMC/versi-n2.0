@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal de Templates</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #FFFFFF; /* Color blanco del fondo del logo */
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+        img {
+            width: 100%;
+            max-width: 400px; /* Tamaño optimizado para el logo */
+            height: auto;
+            display: block;
+            margin-bottom: 20px; /* Espacio entre el logo y los botones */
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Espacio entre botones */
+            flex-wrap: wrap; /* Para responsividad */
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #E21C2D; /* Color rojo inspirado en el logo */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #c51727; /* Tono más oscuro al pasar el ratón */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://freshgreek.ec/wp-content/uploads/2022/02/pedidosya.png" alt="Logo PedidosYa">
+        <div class="button-container">
+            <button onclick="window.location.href='Cambio de dirección.html'">Cambio de dirección</button>
+            <button onclick="window.location.href='Cambio de horario preorder.html'">Cambio de horario preorder</button>
+            <button onclick="window.location.href='Cambio de método de pago.html'">Cambio de método de pago</button>
+            <button onclick="window.location.href='Problemas de validación de entrega.html'">Problemas de validación de entrega</button>
+        </div>
+    </div>
+</body>
+</html>

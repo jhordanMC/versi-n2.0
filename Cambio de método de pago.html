@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambio de método de pago</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #FFFFFF;
+      margin: 20px;
+    }
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    #mensaje {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .home-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .home-button img {
+      height: 40px;
+      transition: opacity 0.3s ease;
+    }
+    .home-button:hover img {
+      opacity: 0.7;
+    }
+    .section-title {
+      margin-top: 30px;
+      margin-bottom: 10px;
+      font-size: 1em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="history.back()" class="home-button">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH7G0UcKPlWMkJp9-TVkXlee2qxuZrW-alvg&s"
+         alt="Home Icon" />
+  </button>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <img src="https://bestplacestoworkfor.org/sites/default/files/articles/Pedidosya.jpg"
+         alt="PedidosYa Logo"
+         style="height: 60px; margin-bottom: 10px;" />
+    <h1 style="margin: 0;">Cambio de método de pago</h1>
+  </div>
+  <p>Haz clic para copiar una frase:</p>
+
+  <div class="button-grid">
+    <button onclick="copiarAlPortapapeles(this, 'Te entiendo, xxx. Me encantaría pasarlo a tarjeta, solo que verifiqué que no es posible realizar el cambio en tu pedido porque el mismo ya se encuentra en curso. Pero podemos hacer lo siguiente:')">1. Explicación cambio no posible</button>
+    <button onclick="copiarAlPortapapeles(this, 'Le puedo apoyar con la cancelación para que pueda ingresar el pedido con tarjeta. Me ha pasado a mí también, descuide.')">2. Cancelación para nuevo pedido</button>
+    <button onclick="copiarAlPortapapeles(this, 'No hay problema, ahora le confirmo la cancelación para que no genere cobro alguno.')">3. Confirmación de cancelación</button>
+    <button onclick="copiarAlPortapapeles(this, 'Gracias por tu gentil espera, xxx. Muy amable.')">4. Agradecimiento por espera</button>
+    <button onclick="copiarAlPortapapeles(this, 'Ya puede volver a generar el pedido, xxx. Recuerde esta vez elegir su medio de pago, por favor. 💳')">5. Instrucción para nuevo pedido</button>
+    <button onclick="copiarAlPortapapeles(this, '¿Hay algo más con lo que le pueda ayudar, XXX? 🙌🏻')">6. Asistencia adicional</button>
+  </div>
+
+  <p class="section-title">Despedidas</p>
+  <div class="button-grid">
+    <button onclick="copiarAlPortapapeles(this, 'Gracias a usted por su confianza y tiempo ofrecido, xxx. ¡Cuídese, tenga una buena tarde! 💖')">1. Agradecimiento por confianza</button>
+    <button onclick="copiarAlPortapapeles(this, 'Fue un gusto atenderte. Ante cualquier inconveniente, no dudes en comunicarte, estamos para ayudarte. ¡Gracias por tu amabilidad, espero que tengas una linda tarde!')">2. Despedida amable</button>
+    <button onclick="copiarAlPortapapeles(this, 'Me ayudarías mucho calificando la encuesta de acuerdo a mi atención. Sigue viviendo fuerte ante las adversidades, espero que te vaya bien. ¡Gracias!')">3. Solicitud de calificación</button>
+  </div>
+
+  <div id="mensaje"></div>
+
+  <script>
+    function copiarAlPortapapeles(boton, texto) {
+      const colorOriginal = boton.style.backgroundColor;
+      boton.style.backgroundColor = 'red';
+
+      const tempInput = document.createElement('input');
+      tempInput.value = texto;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      document.getElementById('mensaje').textContent = '¡Copiado!';
+
+      setTimeout(() => {
+        boton.style.backgroundColor = colorOriginal;
+        document.getElementById('mensaje').textContent = '';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambio de horario preorder</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #FFFFFF;
+      margin: 20px;
+    }
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    #mensaje {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .home-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .home-button img {
+      height: 40px;
+      transition: opacity 0.3s ease;
+    }
+    .home-button:hover img {
+      opacity: 0.7;
+    }
+    .section-title {
+      margin-top: 30px;
+      margin-bottom: 10px;
+      font-size: 1em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="history.back()" class="home-button">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH7G0UcKPlWMkJp9-TVkXlee2qxuZrW-alvg&s"
+         alt="Home Icon" />
+  </button>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <img src="https://bestplacestoworkfor.org/sites/default/files/articles/Pedidosya.jpg"
+         alt="PedidosYa Logo"
+         style="height: 60px; margin-bottom: 10px;" />
+    <h1 style="margin: 0;">Cambio de horario preorder</h1>
+  </div>
+  <p>Haz clic para copiar una frase:</p>
+
+  <div class="button-grid">
+    <button onclick="copiarAlPortapapeles(this, 'Hola, xxx, buenas tardes/noches. No hay problema, yo le puedo ayudar con el cambio.')">1. Ayuda con cambio de horario</button>
+    <button onclick="copiarAlPortapapeles(this, 'Para poder ayudarte con ello, ¿me podrías confirmar el horario que deseas, por favor?')">2. Solicitud de nuevo horario</button>
+    <button onclick="copiarAlPortapapeles(this, 'Gracias por la información, XXX, ahora le confirmo mientras veo el nuevo horario.')">3. Pedir tiempo de espera</button>
+    <button onclick="copiarAlPortapapeles(this, 'Agradezco tu paciente espera, xxx. Ya he gestionado el cambio al nuevo horario.')">4. Retoma por cambio de horario gestionado</button>
+    <button onclick="copiarAlPortapapeles(this, 'El nuevo horario es para las: xx:xx.')">5. Confirmación de nuevo horario</button>
+    <button onclick="copiarAlPortapapeles(this, '¿Hay algo más con lo que le pueda ayudar, XXX? 🙌🏻')">6. Asistencia adicional</button>
+  </div>
+
+  <p class="section-title">Despedidas</p>
+  <div class="button-grid">
+    <button onclick="copiarAlPortapapeles(this, 'Muchas gracias a ti por confiar en mí con el cambio de tu nuevo horario, espero que tengas un excelente día y puedas disfrutar de tu pedido. ¡Cuídate, buena tarde! ⌚')">1. Agradecimiento por confianza</button>
+    <button onclick="copiarAlPortapapeles(this, 'Fue un gusto atenderte. Ante cualquier inconveniente, no dudes en comunicarte, estamos para ayudarte. ¡Gracias por tu amabilidad, espero que tengas una linda tarde!')">2. Despedida amable</button>
+    <button onclick="copiarAlPortapapeles(this, 'Me ayudarías mucho calificando la encuesta de acuerdo a mi atención. Sigue viviendo fuerte ante las adversidades, espero que te vaya bien. ¡Gracias!')">3. Solicitud de calificación</button>
+  </div>
+
+  <div id="mensaje"></div>
+
+  <script>
+    function copiarAlPortapapeles(boton, texto) {
+      const colorOriginal = boton.style.backgroundColor;
+      boton.style.backgroundColor = 'red';
+
+      const tempInput = document.createElement('input');
+      tempInput.value = texto;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      document.getElementById('mensaje').textContent = '¡Copiado!';
+
+      setTimeout(() => {
+        boton.style.backgroundColor = colorOriginal;
+        document.getElementById('mensaje').textContent = '';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

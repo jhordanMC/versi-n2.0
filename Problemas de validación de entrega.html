@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Problemas de validación de entrega</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #FFFFFF;
+      margin: 20px;
+    }
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    #mensaje {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .home-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .home-button img {
+      height: 40px;
+      transition: opacity 0.3s ease;
+    }
+    .home-button:hover img {
+      opacity: 0.7;
+    }
+    .section-title {
+      margin-top: 30px;
+      margin-bottom: 10px;
+      font-size: 1em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="history.back()" class="home-button">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH7G0UcKPlWMkJp9-TVkXlee2qxuZrW-alvg&s"
+         alt="Home Icon" />
+  </button>
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <img src="https://bestplacestoworkfor.org/sites/default/files/articles/Pedidosya.jpg"
+         alt="PedidosYa Logo"
+         style="height: 60px; margin-bottom: 10px;" />
+    <h1 style="margin: 0;">Problemas de validación de entrega</h1>
+  </div>
+  <p>Haz clic para copiar una frase:</p>
+
+  <div class="button-grid">
+    <button onclick="copiarAlPortapapeles(this, 'Te entiendo, XXX. Descuide, me ha pasado a mí también, yo el ayudaré con el código.')">1. Ayuda con el código</button>
+    <button onclick="copiarAlPortapapeles(this, 'Ahora regreso y le confirmo de la actualización de su pedido para que pueda recibir su pedido.')">2. Actualización de pedido</button>
+    <button onclick="copiarAlPortapapeles(this, 'Muchas gracias por su amable espera, XXX. Ya lo he gestionado, puede avisarle a mi compañero XXX que su pedido está marcado como entregado para que no tenga inconvenientes con el pago de la orden.')">3. Pedido marcado como entregado</button>
+    <button onclick="copiarAlPortapapeles(this, 'Cuando el pedido es marcado, nuestro rider va a cobrar sobre la orden, avísele y muéstrele este chat. Tenga la tranquilidad de ello.')">4. Instrucción al rider</button>
+    <button onclick="copiarAlPortapapeles(this, '¿Hay algo más con lo que le pueda ayudar, XXX? 🙌🏻')">5. Asistencia adicional</button>
+  </div>
+
+  <p class="section-title">Si el pedido ya está marcado como entregado, avisarle al cliente ya está:</p>
+  <div class="button-grid">
+    <button onclick="copiarAlPortapapeles(this, 'Hola, xxx. Descuide, veo que su pedido ya nos aparece como entregado en nuestros sistemas. Solo que a veces tarda en actualizarse en la app.')">1. Pedido ya entregado</button>
+    <button onclick="copiarAlPortapapeles(this, 'De ante mano dejaré registrado este chat como evidencia de lo ocurrido para que no ocurra ningún inconveniente con mi compañero.')">2. Registro de evidencia</button>
+    <button onclick="copiarAlPortapapeles(this, 'Si tienes alguna otra consulta, quedo atento ante cualquier duda. 😊')">3. Consulta adicional</button>
+  </div>
+
+  <p class="section-title">Despedidas</p>
+  <div class="button-grid">
+    <button onclick="copiarAlPortapapeles(this, 'Muchas gracias a ti en realidad por darme la oportunidad de ayudarte con la validación de tu orden, espero que tengas un excelente día y puedas disfrutar de tu pedido. ¡Cuídate, buena tarde! ☕🍪')">1. Agradecimiento por oportunidad</button>
+    <button onclick="copiarAlPortapapeles(this, 'Fue un gusto atenderte. Ante cualquier inconveniente, no dudes en comunicarte, estamos para ayudarte. ¡Gracias por tu amabilidad, espero que tengas una linda tarde!')">2. Despedida amable</button>
+    <button onclick="copiarAlPortapapeles(this, 'Me ayudarías mucho calificando la encuesta de acuerdo a mi atención. Sigue viviendo fuerte ante las adversidades, espero que te vaya bien. ¡Gracias!')">3. Solicitud de calificación</button>
+  </div>
+
+  <div id="mensaje"></div>
+
+  <script>
+    function copiarAlPortapapeles(boton, texto) {
+      const colorOriginal = boton.style.backgroundColor;
+      boton.style.backgroundColor = 'red';
+
+      const tempInput = document.createElement('input');
+      tempInput.value = texto;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      document.getElementById('mensaje').textContent = '¡Copiado!';
+
+      setTimeout(() => {
+        boton.style.backgroundColor = colorOriginal;
+        document.getElementById('mensaje').textContent = '';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
